@@ -1,0 +1,36 @@
+[package]
+name = "atomdance-scene"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Scene graph for neutral atom quantum computing visualization"
+
+[features]
+# Enables serde (De)Serialize on every public data type plus
+# SceneSnapshot / Sequence to_json / from_json (human-readable) and
+# to_postcard / from_postcard (compact binary, Rust-to-Rust).
+serde = [
+    "dep:serde",
+    "dep:serde_json",
+    "dep:postcard",
+    "glam/serde",
+    "slotmap/serde",
+]
+
+[dependencies]
+glam = { workspace = true }
+slotmap = { workspace = true }
+matrixmultiply = { version = "0.3.11", default-features = false, features = ["std", "cgemm"] }
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = { version = "1", optional = true }
+# bincode was archived upstream in 2025 (see https://xkcd.com/2347/); postcard
+# replaces it. Wire format is stable since 1.0.
+postcard = { version = "1", default-features = false, features = ["use-std"], optional = true }
+rand_xoshiro = "0.8"
+rand_distr = { version = "0.6", default-features = false, features = ["std", "std_math"] }

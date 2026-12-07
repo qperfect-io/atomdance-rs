@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>atomdance — Documentation</title>
+  <style>
+    :root { --bg: #0d0b1a; --fg: #e0dfe6; --accent: #ff7733; --muted: #7a7890; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--fg);
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; min-height: 100vh; padding: 2rem;
+    }
+    h1 { font-size: 2.8rem; font-weight: 300; letter-spacing: .04em; }
+    h1 span { color: var(--accent); font-weight: 600; }
+    p.sub { color: var(--muted); margin: .6rem 0 2.5rem; font-size: 1.1rem; }
+    .cards { display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; }
+    a.card {
+      display: flex; flex-direction: column; align-items: center;
+      text-decoration: none; color: var(--fg);
+      background: #1a1830; border: 1px solid #2a2845; border-radius: 12px;
+      padding: 2rem 3rem; transition: border-color .2s, transform .2s;
+    }
+    a.card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    a.card .lang { font-size: 2rem; margin-bottom: .5rem; }
+    a.card .label { font-size: 1.15rem; font-weight: 500; }
+    a.card .hint { font-size: .85rem; color: var(--muted); margin-top: .3rem; }
+    footer { margin-top: 3rem; color: var(--muted); font-size: .85rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>atom<span>dance</span></h1>
+  <p class="sub">Rendering library for neutral-atom quantum computing</p>
+
+  <div class="cards">
+    <a class="card" href="python/">
+      <div class="lang">🐍</div>
+      <div class="label">Python</div>
+      <div class="hint">pip &middot; ctypes &middot; mkdocs</div>
+    </a>
+    <a class="card" href="julia/">
+      <div class="lang">🔵</div>
+      <div class="label">Julia</div>
+      <div class="hint">Pkg &middot; ccall &middot; Documenter.jl</div>
+    </a>
+    <a class="card" href="rust/guide/">
+      <div class="lang">🦀</div>
+      <div class="label">Rust</div>
+      <div class="hint">cargo &middot; mdBook &middot; cargo doc</div>
+    </a>
+  </div>
+
+  <footer>
+    <a href="https://gitlab.com/qperfect/atomdance">Source on GitLab</a>
+  </footer>
+</body>
+</html>

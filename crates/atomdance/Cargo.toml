@@ -1,0 +1,36 @@
+[package]
+name = "atomdance"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Renderer for neutral-atom quantum computing scenes: traps, atoms, tweezers and their schedules"
+
+[features]
+default = ["render", "viewer"]
+# Save and load scenes and sequences as JSON or postcard.
+serde = ["atomdance-scene/serde"]
+# Offscreen rendering to RGBA, PNG and SVG.
+render = ["dep:atomdance-render", "atomdance-render/native"]
+# Standalone interactive window.
+viewer = ["dep:atomdance-viewer", "render"]
+# Helpers for embedding a scene in an egui/eframe app.
+app = ["dep:atomdance-app", "render"]
+# Flat, absolute schedule interchange format.
+schedule = ["dep:atomdance-schedule"]
+
+[dependencies]
+atomdance-scene = { workspace = true }
+atomdance-render = { workspace = true, optional = true }
+atomdance-viewer = { workspace = true, optional = true }
+atomdance-app = { workspace = true, optional = true }
+atomdance-schedule = { workspace = true, optional = true }
+glam = { workspace = true }
+
+[package.metadata.docs.rs]
+all-features = true

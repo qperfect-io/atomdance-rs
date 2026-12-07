@@ -1,0 +1,2 @@
+# Public constructors and the FFI style builder take flat coordinate/style lists.
+too-many-arguments-threshold = 11

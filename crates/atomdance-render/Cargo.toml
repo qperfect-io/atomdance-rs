@@ -1,0 +1,28 @@
+[package]
+name = "atomdance-render"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "GPU rendering backend for atomdance"
+
+[features]
+default = ["native"]
+native = ["dep:pollster", "dep:png"]
+# 3D renderer (`scene3d`): atoms and traps at their real z, from any camera.
+3d = []
+
+[dependencies]
+atomdance-scene = { workspace = true }
+bytemuck = { workspace = true }
+glam = { workspace = true }
+wgpu = { workspace = true }
+log = { workspace = true }
+pollster = { workspace = true, optional = true }
+png = { version = "0.18", optional = true }
+glyphon = "0.12"

@@ -1,0 +1,66 @@
+[workspace]
+members = [
+    "crates/atomdance-scene",
+    "crates/atomdance-schedule",
+    "crates/atomdance-render",
+    "crates/atomdance-viewer",
+    "crates/atomdance-ffi",
+    "crates/atomdance-app",
+    "crates/atomdance",
+    "xtask",
+]
+# xtask is a developer tool; excluding it from the default members keeps
+# `cargo build` / `cargo test` at the top level focused on the library.
+default-members = [
+    "crates/atomdance-scene",
+    "crates/atomdance-schedule",
+    "crates/atomdance-render",
+    "crates/atomdance-viewer",
+    "crates/atomdance-ffi",
+    "crates/atomdance-app",
+    "crates/atomdance",
+]
+resolver = "2"
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+authors = ["Guido Masella <guido.masella@qperfect.io>"]
+license = "Apache-2.0"
+repository = "https://github.com/qperfect-io/atomdance-rs"
+homepage = "https://github.com/qperfect-io/atomdance"
+readme = "README.md"
+keywords = ["quantum", "neutral-atoms", "visualization", "animation", "wgpu"]
+categories = ["visualization", "rendering", "science"]
+
+[workspace.dependencies]
+atomdance-scene = { path = "crates/atomdance-scene", version = "1.0.0" }
+atomdance-schedule = { path = "crates/atomdance-schedule", version = "1.0.0" }
+atomdance-render = { path = "crates/atomdance-render", version = "1.0.0", default-features = false }
+atomdance-viewer = { path = "crates/atomdance-viewer", version = "1.0.0" }
+atomdance-app = { path = "crates/atomdance-app", version = "1.0.0" }
+glam = { version = "0.34", features = ["bytemuck"] }
+bytemuck = { version = "1.18", features = ["derive"] }
+wgpu = "=30"
+winit = { version = "0.30", features = ["wayland", "x11"] }
+pollster = "1.0"
+egui = { version = "0.37", features = ["monochrome_emoji_fonts"] }  # 0.37 no longer bundles text or symbol fonts by default
+eframe = { version = "0.37", default-features = false, features = [
+    "default_fonts",
+    "wgpu",
+    "wayland",
+    "x11",
+] }
+egui-wgpu = "0.37"
+egui-winit = "0.37"
+slotmap = "1.0"
+log = "0.4"
+env_logger = "0.11"
+
+# Abort on panic in release builds. The atomdance-ffi crate exposes
+# `extern "C"` entry points; unwinding across the C ABI is UB on older
+# toolchains. Aborting keeps every FFI caller on a safe contract and
+# also shrinks the cdylib by dropping landing pads. Dev / test profiles
+# still unwind so `#[should_panic]` keeps working.
+[profile.release]
+panic = "abort"

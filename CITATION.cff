@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use AtomDance in your work, please cite it as below."
+title: "AtomDance"
+abstract: "A renderer for neutral-atom quantum computing scenes and schedules."
+type: software
+authors:
+  - family-names: Masella
+    given-names: Guido
+    affiliation: QPerfect SAS
+    orcid: "https://orcid.org/0000-0001-7108-2996"
+license: Apache-2.0
+repository-code: "https://github.com/qperfect-io/atomdance-rs"
+url: "https://github.com/qperfect-io/atomdance"
+version: 1.0.0
+date-released: 2026-12-07
+keywords:
+  - quantum computing
+  - neutral atoms
+  - visualization
+  - rendering

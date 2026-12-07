@@ -1,0 +1,248 @@
+# atomdance cross-language enum manifest.
+#
+# This file is the single source of truth for enums that are mirrored in
+# Rust, Python, and Julia. Run `cargo xtask gen-enums` after editing to
+# regenerate the three language-specific enum files. See CONTRIBUTING.md
+# for the full workflow.
+#
+# Manifest entries (per enum):
+#   name                Rust type name (PascalCase). Required.
+#   repr                Rust repr; "u32" (default) or "i32".
+#   doc                 Doc comment rendered on the generated declaration.
+#   default             Variant name marked `#[default]` in Rust.
+#   python_name         Override the Python class name (default: `name`).
+#   julia_name          Override the Julia enum name  (default: `name`).
+#   rust                Emit the Rust type (default true). Set `false` when
+#                       the Rust counterpart carries data (`Curve`, `Sensor`)
+#                       or lives outside atomdance-scene; the FFI then
+#                       decodes the wire value by hand.
+#   variants            Array of { name, value, doc?, python_name?, julia_name? }.
+#                       Variant `name` is PascalCase; generators convert
+#                       to SCREAMING_SNAKE (Python) and snake_case (Julia).
+
+[[enum]]
+name    = "TrapKind"
+repr    = "u32"
+doc     = "Whether a trap is fixed (SLM/lattice) or repositionable (AOD)."
+default = "Static"
+variants = [
+    # `static` is reserved in Julia, so the Julia binding uses `static_`.
+    { name = "Static",  value = 0, doc = "Fixed trap (SLM or lattice site); an unlabelled one shows as `trap N` in track lists.", julia_name = "static_" },
+    { name = "Dynamic", value = 1, doc = "Movable tweezer (AOD); an unlabelled one shows as `tweezer N` in track lists." },
+]
+
+[[enum]]
+name    = "Easing"
+repr    = "u32"
+doc     = "Animation easing function applied to tween progress."
+default = "CubicInOut"
+variants = [
+    { name = "Linear",     value = 0, doc = "Constant rate." },
+    { name = "CubicInOut", value = 1, doc = "Slow start and end, fast middle." },
+    { name = "CubicIn",    value = 2, doc = "Slow start, accelerating to the end." },
+    { name = "CubicOut",   value = 3, doc = "Fast start, decelerating to the end." },
+    { name = "Step",       value = 4, doc = "Holds the start value, then jumps to the end value at the end." },
+]
+
+[[enum]]
+name    = "MarkerShape"
+repr    = "u32"
+doc     = "Visual marker shape for traps, atoms, and waypoints — the matplotlib\nmarker vocabulary, all filled. `Cross` and `Ring` are the two non-filled\nglyphs kept for tweezer/SLM chrome."
+default = "Circle"
+variants = [
+    { name = "Circle",        value = 0,  doc = "Filled circle (matplotlib `o`)." },
+    { name = "Square",        value = 1,  doc = "Filled square (matplotlib `s`)." },
+    { name = "Diamond",       value = 2,  doc = "Filled diamond (matplotlib `D`)." },
+    { name = "Cross",         value = 3,  doc = "Faint disc with an opaque `+` — the AOD-tweezer glyph." },
+    { name = "Ring",          value = 4,  doc = "Hollow circle — an SLM-trap outline." },
+    { name = "TriangleUp",    value = 5,  doc = "Filled upward triangle (matplotlib `^`)." },
+    { name = "TriangleDown",  value = 6,  doc = "Filled downward triangle (matplotlib `v`)." },
+    { name = "TriangleLeft",  value = 7,  doc = "Filled left-pointing triangle (matplotlib `<`)." },
+    { name = "TriangleRight", value = 8,  doc = "Filled right-pointing triangle (matplotlib `>`)." },
+    { name = "ThinDiamond",   value = 9,  doc = "Filled thin diamond (matplotlib `d`)." },
+    { name = "Pentagon",      value = 10, doc = "Filled pentagon (matplotlib `p`)." },
+    { name = "Hexagon",       value = 11, doc = "Filled hexagon (matplotlib `h`)." },
+    { name = "Star",          value = 12, doc = "Filled five-point star (matplotlib `*`)." },
+    { name = "Plus",          value = 13, doc = "Filled plus (matplotlib `P`)." },
+    { name = "X",             value = 14, doc = "Filled cross/x (matplotlib `X`)." },
+    { name = "Octagon",       value = 15, doc = "Filled octagon (matplotlib `8`)." },
+]
+
+[[enum]]
+name        = "Layer"
+repr        = "u32"
+doc         = "Draw-order layer for shapes. Renderers use two buckets: `Background`\nand `Default` draw under traps and atoms, `Foreground` and `Overlay` over\nthem. Within a bucket, shapes draw in scene order whatever their layer."
+default     = "Default"
+# Python exports this as `Layer` (matching Julia); `LayerEnum` remains a
+# deprecated wrapper-side alias for one release.
+variants = [
+    { name = "Background", value = 0, doc = "Drawn under traps and atoms." },
+    # `Default` collides with Julia's Base.default; the Julia side uses `default_`.
+    { name = "Default",    value = 1, doc = "Drawn under traps and atoms; same bucket as `Background`.", julia_name = "default_" },
+    { name = "Foreground", value = 2, doc = "Drawn over traps and atoms." },
+    { name = "Overlay",    value = 3, doc = "Drawn over traps and atoms; same bucket as `Foreground`." },
+]
+
+[[enum]]
+name        = "Anchor"
+repr        = "u32"
+doc         = "Text anchor point relative to a position."
+default     = "Center"
+# Python exports this as `Anchor` (matching Julia); `AnchorEnum` remains a
+# deprecated wrapper-side alias for one release.
+variants = [
+    { name = "Center",      value = 0, doc = "Text centred on the position." },
+    { name = "TopLeft",     value = 1, doc = "Text top-left corner on the position." },
+    { name = "TopRight",    value = 2, doc = "Text top-right corner on the position." },
+    { name = "BottomLeft",  value = 3, doc = "Text bottom-left corner on the position." },
+    { name = "BottomRight", value = 4, doc = "Text bottom-right corner on the position." },
+]
+
+[[enum]]
+name    = "HudCorner"
+repr    = "u32"
+doc     = "Viewport corner a HUD element (clock, minimap) is pinned to."
+default = "TopLeft"
+variants = [
+    { name = "TopLeft",     value = 0, doc = "Top-left corner." },
+    { name = "TopRight",    value = 1, doc = "Top-right corner." },
+    { name = "BottomLeft",  value = 2, doc = "Bottom-left corner." },
+    { name = "BottomRight", value = 3, doc = "Bottom-right corner." },
+]
+
+[[enum]]
+name    = "GateAnimation"
+repr    = "u32"
+doc     = "How a gate's outline moves while the gate fires. The amplitude is a\nfraction of the outline's size (0.25 = up to 25 % larger or smaller)."
+default = "None"
+variants = [
+    { name = "None",   value = 0, doc = "Static outline.", julia_name = "none" },
+    { name = "Grow",   value = 1, doc = "Starts small and eases out to full size." },
+    { name = "Bounce", value = 2, doc = "Hops up from full size and lands back, in three shrinking bounces." },
+    { name = "Pulse",  value = 3, doc = "Swells and shrinks twice over the fire." },
+    { name = "Ripple", value = 4, doc = "Replaces the outline and glow with a ring on each target that grows and fades over the fire." },
+]
+
+[[enum]]
+name    = "EventCategory"
+repr    = "u32"
+doc     = "What kind of semantic moment a timeline event marks."
+default = "Marker"
+variants = [
+    { name = "Marker",      value = 0, doc = "A generic timeline marker (the default)." },
+    { name = "Measurement", value = 1, doc = "A measurement / mid-circuit readout point." },
+    { name = "Custom",      value = 2, doc = "An application-defined event." },
+]
+
+# The C API sends a zone role as 0 = none, then `value + 1` for a role; the
+# wrappers expose `None` for "no role" and keep these 0-based values.
+[[enum]]
+name    = "ZoneRole"
+repr    = "u32"
+doc     = "Semantic role of a zone in a neutral-atom architecture.\n\nPurely a tag for introspection and host-side theming: the renderer does not\ntreat roles specially."
+default = "Storage"
+variants = [
+    { name = "Storage",    value = 0, doc = "Long-lived idle storage of atoms." },
+    { name = "Entangling", value = 1, doc = "Where gates / Rydberg interactions happen." },
+    { name = "Readout",    value = 2, doc = "Measurement / imaging region." },
+    { name = "Loading",    value = 3, doc = "Where fresh atoms are loaded into the array." },
+]
+
+[[enum]]
+name    = "AxisKind"
+repr    = "u32"
+doc     = "How a stored axis is laid out from its bottom-left `origin`."
+# Unknown wire values decode to an L, as they always have.
+default = "Corner"
+variants = [
+    { name = "Horizontal", value = 0, doc = "A single axis along +X (uses `width`)." },
+    { name = "Vertical",   value = 1, doc = "A single axis along +Y (uses `height`)." },
+    { name = "Corner",     value = 2, doc = "An L: a horizontal +X arm (`width`) and a vertical +Y arm (`height`)\nsharing the bottom-left corner at `origin`." },
+]
+
+[[enum]]
+name    = "CcdBackground"
+repr    = "u32"
+doc     = "Background colour scheme of the CCD image."
+default = "Black"
+variants = [
+    { name = "Black", value = 0, doc = "Dark background, bright signal." },
+    { name = "White", value = 1, doc = "Light background, dark signal." },
+]
+
+[[enum]]
+name    = "CcdForeground"
+repr    = "u32"
+doc     = "Foreground (signal) colour channel of the CCD image."
+default = "Green"
+variants = [
+    { name = "Red",     value = 0, doc = "Red signal." },
+    { name = "Green",   value = 1, doc = "Green signal." },
+    { name = "Blue",    value = 2, doc = "Blue signal." },
+    { name = "Yellow",  value = 3, doc = "Yellow signal." },
+    { name = "Cyan",    value = 4, doc = "Cyan signal." },
+    { name = "Magenta", value = 5, doc = "Magenta signal." },
+    { name = "Black",   value = 6, doc = "Black signal." },
+    { name = "White",   value = 7, doc = "White signal." },
+]
+
+# Wire tag of `atomdance_scene::Sensor`; the EMCCD gain travels separately.
+[[enum]]
+name    = "Sensor"
+repr    = "u32"
+rust    = false
+doc     = "Camera sensor technology of the CCD image.\n\n- CMOS (0): sCMOS / qCMOS, Poisson shot noise plus Gaussian read noise. Default.\n- EMCCD (1): electron-multiplying CCD. The avalanche gain doubles the\n  shot-noise variance (excess noise factor √2) and divides the read noise\n  by `em_gain`."
+default = "Cmos"
+variants = [
+    { name = "Cmos",  value = 0 },
+    { name = "Emccd", value = 1 },
+]
+
+# Wire tag of `atomdance_scene::Curve`. `MinJerk` and `Smooth7` are the two
+# preset STA polynomials (`Curve::min_jerk`, `Curve::smooth_7`).
+[[enum]]
+name    = "Curve"
+repr    = "u32"
+rust    = false
+doc     = "Trajectory shape for AOD sweeps and absolute-time timeline moves.\n\nA curve is shape-only: it carries no constraint budget, and the call that\nuses it supplies the timing. For entity moves, use a `Profile`, which\ncouples a curve with a budget.\n\n- constant jerk (0): smooth trapezoidal S-curve. Default.\n- linear (1): constant velocity, abrupt start/stop.\n- STA polynomial (2): a custom shortcut-to-adiabaticity polynomial;\n  pass `coeffs`.\n- min-jerk (3): the STA minimum-jerk polynomial.\n- smooth-7 (4): the STA 7th-order smooth polynomial."
+default = "ConstantJerk"
+variants = [
+    { name = "ConstantJerk",  value = 0 },
+    { name = "Linear",        value = 1 },
+    { name = "StaPolynomial", value = 2 },
+    { name = "MinJerk",       value = 3 },
+    { name = "Smooth7",       value = 4, python_name = "SMOOTH_7", julia_name = "smooth_7" },
+]
+
+# Wire tag of `atomdance_scene::CjBudget`; the budget value travels separately.
+[[enum]]
+name    = "BudgetKind"
+repr    = "u32"
+rust    = false
+doc     = "Which peak a constant-jerk move budget limits."
+default = "Velocity"
+variants = [
+    { name = "Velocity",     value = 0 },
+    { name = "Acceleration", value = 1 },
+    { name = "Jerk",         value = 2 },
+]
+
+# Mirrors `atomdance_ffi::AtomDanceStatus` (the C API's status codes).
+[[enum]]
+name       = "AtomDanceStatus"
+repr       = "i32"
+rust       = false
+julia_name = "Status"
+doc        = "Status codes of the atomdance C API."
+default    = "Ok"
+variants = [
+    { name = "Ok",             value = 0 },
+    { name = "InvalidHandle",  value = 1 },
+    { name = "InvalidId",      value = 2 },
+    { name = "InvalidArg",     value = 3 },
+    { name = "Locked",         value = 4 },
+    { name = "GpuFailure",     value = 5 },
+    { name = "IoFailure",      value = 6 },
+    { name = "CompileFailure", value = 7 },
+    { name = "Internal",       value = 99 },
+]

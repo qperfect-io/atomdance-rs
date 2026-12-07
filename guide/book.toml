@@ -1,0 +1,10 @@
+[book]
+title = "atomdance — Rust Guide"
+authors = ["QPerfect"]
+language = "en"
+src = "src"
+
+[output.html]
+default-theme = "ayu"
+preferred-dark-theme = "ayu"
+git-repository-url = "https://gitlab.com/qperfect/atomdance"

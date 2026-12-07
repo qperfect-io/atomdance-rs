@@ -1,0 +1,14 @@
+#!/bin/sh
+# On the public remote, allow only main and tags on main's history, so
+# private branches and pre-release tags never leave the private repository.
+[ "$1" = public ] || exit 0
+while read -r lref lsha rref rsha; do
+  case "$lsha" in *[!0]*) ;; *) continue ;; esac   # ignore deletions
+  case "$rref" in
+    refs/heads/main) ;;
+    refs/tags/*)
+      git merge-base --is-ancestor "$lsha^{commit}" refs/heads/main \
+        || { echo "public: $rref is not on main, refusing" >&2; exit 1; } ;;
+    *) echo "public: refusing to push $rref" >&2; exit 1 ;;
+  esac
+done

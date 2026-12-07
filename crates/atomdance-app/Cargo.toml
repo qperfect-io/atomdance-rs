@@ -1,0 +1,22 @@
+[package]
+name = "atomdance-app"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Application framework for atomdance demos"
+
+[dependencies]
+atomdance-scene = { workspace = true }
+atomdance-render = { workspace = true, features = ["native"] }
+eframe = { workspace = true }
+egui = { workspace = true }
+egui-wgpu = { workspace = true }
+glam = { workspace = true }
+wgpu = { workspace = true }
+env_logger = { workspace = true }

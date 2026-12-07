@@ -1,0 +1,157 @@
+# Copyright (c) 2025-2026 QPerfect SAS
+# SPDX-License-Identifier: Apache-2.0
+
+stages:
+  - test
+  - build
+  - release
+  - docs
+
+variables:
+  CARGO_HOME: $CI_PROJECT_DIR/.cargo
+
+# ── Tests ────────────────────────────────────────────────────────────
+
+test:
+  stage: test
+  image: rust:latest
+  variables:
+    # Software Vulkan (Mesa lavapipe) so the offscreen render smoke test gets
+    # a GPU adapter on the runner. Without it that test skips (no adapter).
+    WGPU_BACKEND: vulkan
+  before_script:
+    - apt-get update && apt-get install -y --no-install-recommends mesa-vulkan-drivers libvulkan1
+    - if ICD="$(ls /usr/share/vulkan/icd.d/lvp_icd.*.json 2>/dev/null | head -1)"; [ -n "$ICD" ]; then export VK_ICD_FILENAMES="$ICD" VK_DRIVER_FILES="$ICD"; fi
+  script:
+    - cargo test --workspace
+  cache:
+    key: cargo-$CI_COMMIT_REF_SLUG
+    paths:
+      - .cargo/registry
+      # target/ deliberately omitted — Rust target dirs balloon and are
+      # the main contributor to runner-disk-full errors.
+
+# Lints stay at zero warnings. `rust:latest` moves, so a new clippy release can
+# flag new code here; fix it or allow it with a reason.
+clippy:
+  stage: test
+  image: rust:latest
+  script:
+    - rustup component add clippy
+    - cargo clippy --workspace --all-targets -- -D warnings
+  cache:
+    key: cargo-$CI_COMMIT_REF_SLUG
+    paths:
+      - .cargo/registry
+
+# Regenerate the committed C ABI header and fail if it drifts. Any change to
+# the exported C signatures must be reviewed and mirrored in the Python/Julia
+# wrappers, so the header is the single source of truth for the boundary.
+abi-header:
+  stage: test
+  image: rust:latest
+  script:
+    - cargo install cbindgen --locked --version 0.29.2 || true
+    - export PATH="$CARGO_HOME/bin:$PATH"
+    - cbindgen --config crates/atomdance-ffi/cbindgen.toml --crate atomdance-ffi --output /tmp/atomdance.generated.h
+    - |
+      if ! diff -u crates/atomdance-ffi/atomdance.h /tmp/atomdance.generated.h; then
+        echo "ABI header is out of date. Regenerate with:"
+        echo "  cbindgen --config crates/atomdance-ffi/cbindgen.toml --crate atomdance-ffi -o crates/atomdance-ffi/atomdance.h"
+        echo "review the diff, and update the Python and Julia wrappers in lockstep."
+        exit 1
+      fi
+    # The header is a published artifact, so it must compile standalone. Catches
+    # a new opaque handle type that needs a forward declaration in
+    # cbindgen.toml's `after_includes`.
+    - printf '#include "atomdance.h"\nint main(void){return 0;}\n' > /tmp/abi_check.c
+    - gcc -std=c11 -Wall -Werror -I crates/atomdance-ffi -fsyntax-only /tmp/abi_check.c
+    - g++ -std=c++17 -Wall -Werror -I crates/atomdance-ffi -fsyntax-only -x c++ /tmp/abi_check.c
+  cache:
+    key: cargo-$CI_COMMIT_REF_SLUG
+    paths:
+      - .cargo/registry
+      - .cargo/bin
+
+# ── Build the FFI shared library ────────────────────────────────────
+
+build-ffi:
+  stage: build
+  image: rust:latest
+  script:
+    - cargo build --release -p atomdance-ffi
+  artifacts:
+    paths:
+      - target/release/libatomdance_ffi.so
+    expire_in: 30 days
+  cache:
+    key: cargo-$CI_COMMIT_REF_SLUG
+    paths:
+      - .cargo/registry
+      # target/ deliberately omitted — see test job.
+
+# ── Release artifacts on tags ────────────────────────────────────────
+
+release:
+  stage: release
+  image: rust:latest
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+/
+  script:
+    - cargo build --release -p atomdance-ffi
+  artifacts:
+    paths:
+      - target/release/libatomdance_ffi.so
+    expire_in: never
+
+# ── Documentation ────────────────────────────────────────────────────
+#
+# Builds two things:
+#   1. cargo doc   → API reference (public/api/)
+#   2. mdbook      → User guide    (public/guide/)
+# The root index.html redirects to the guide.
+
+# Verify the API reference and user guide build on main, devel, and MRs.
+docs:build:
+  stage: docs
+  image: rust:latest
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "devel"
+    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main" || $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "devel"
+  script:
+    - cargo doc --no-deps --workspace
+    - cargo install mdbook --locked --version 0.4.44 || true
+    - export PATH="$CARGO_HOME/bin:$PATH"
+    - mdbook build guide
+  cache:
+    key: cargo-docs-$CI_COMMIT_REF_SLUG
+    paths:
+      - .cargo/registry
+      - .cargo/bin
+
+# Deploy to GitLab Pages on tagged releases only.
+pages:
+  stage: docs
+  image: rust:latest
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+/
+  script:
+    # API reference
+    - cargo doc --no-deps --workspace
+    - mkdir -p public
+    - mv target/doc public/api
+    # User guide (mdBook)
+    - cargo install mdbook --locked --version 0.4.44 || true
+    - export PATH="$CARGO_HOME/bin:$PATH"
+    - mdbook build guide
+    - mv guide/book public/guide
+    # Landing page redirects to the guide
+    - echo '<meta http-equiv="refresh" content="0;url=guide/index.html">' > public/index.html
+  artifacts:
+    paths:
+      - public
+  cache:
+    key: cargo-docs-$CI_COMMIT_REF_SLUG
+    paths:
+      - .cargo/registry
+      - .cargo/bin

@@ -1,0 +1,24 @@
+[package]
+name = "atomdance-schedule"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Flat, absolute schedule interchange format that lowers to an atomdance-scene Timeline"
+
+[features]
+default = ["serde"]
+# Serialisation of the interchange document (its whole purpose); forwards to the
+# scene crate's serde feature so the reused EntityId/Profile derive it too.
+serde = ["dep:serde", "dep:serde_json", "atomdance-scene/serde", "glam/serde"]
+
+[dependencies]
+atomdance-scene = { workspace = true }
+glam = { workspace = true }
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = { version = "1", optional = true }

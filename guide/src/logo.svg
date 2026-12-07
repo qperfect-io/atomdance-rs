@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-labelledby="atomdance-logo-title">
+<title id="atomdance-logo-title">AtomDance</title>
+<desc>Three dotted motions form a capital A. A violet tweezer holds the final atom of each stroke.</desc>
+<rect width="120" height="120" fill="#1B293D"/>
+<circle cx="59.00" cy="25.40" r="5.95" fill="#8D78B5" fill-opacity=".84"/>
+<g fill="#83DBDC">
+  <circle cx="27.00" cy="83.00" r="1.05"/>
+  <circle cx="30.60" cy="77.30" r="1.32"/>
+  <circle cx="34.00" cy="70.80" r="1.59"/>
+  <circle cx="37.40" cy="64.00" r="1.86"/>
+  <circle cx="40.70" cy="57.00" r="2.14"/>
+  <circle cx="44.00" cy="49.70" r="2.41"/>
+  <circle cx="47.80" cy="42.50" r="2.68"/>
+  <circle cx="51.70" cy="35.80" r="2.95"/>
+  <circle cx="59.00" cy="25.40" r="3.65"/>
+</g>
+<circle cx="88.50" cy="81.60" r="5.95" fill="#8D78B5" fill-opacity=".84"/>
+<g fill="#F3CB91">
+  <circle cx="64.00" cy="33.70" r="1.05"/>
+  <circle cx="66.80" cy="39.60" r="1.37"/>
+  <circle cx="69.10" cy="46.00" r="1.68"/>
+  <circle cx="71.30" cy="52.80" r="2.00"/>
+  <circle cx="73.70" cy="59.60" r="2.32"/>
+  <circle cx="76.50" cy="66.30" r="2.63"/>
+  <circle cx="80.00" cy="72.30" r="2.95"/>
+  <circle cx="88.50" cy="81.60" r="3.65"/>
+</g>
+<circle cx="84.00" cy="55.90" r="5.95" fill="#8D78B5" fill-opacity=".84"/>
+<g fill="#AEC6F2">
+  <circle cx="37.10" cy="72.70" r="1.05"/>
+  <circle cx="43.00" cy="70.70" r="1.43"/>
+  <circle cx="49.10" cy="67.50" r="1.81"/>
+  <circle cx="55.10" cy="64.00" r="2.19"/>
+  <circle cx="61.70" cy="61.40" r="2.57"/>
+  <circle cx="67.40" cy="60.10" r="2.95"/>
+  <circle cx="84.00" cy="55.90" r="3.65"/>
+</g>
+</svg>
