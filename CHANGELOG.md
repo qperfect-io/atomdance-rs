@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.1 - 2026-12-08
+
+### Changed
+- The crates are published to crates.io from GitHub Actions with Trusted
+  Publishing. No change to the code.
+
 ## v1.0.0 - 2026-12-07
 
 ### Changed

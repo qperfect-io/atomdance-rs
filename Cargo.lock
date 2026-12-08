@@ -195,7 +195,7 @@ dependencies = [
 
 [[package]]
 name = "atomdance"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "atomdance-app",
  "atomdance-render",
@@ -207,7 +207,7 @@ dependencies = [
 
 [[package]]
 name = "atomdance-app"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "atomdance-render",
  "atomdance-scene",
@@ -221,7 +221,7 @@ dependencies = [
 
 [[package]]
 name = "atomdance-ffi"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "atomdance-render",
  "atomdance-scene",
@@ -236,7 +236,7 @@ dependencies = [
 
 [[package]]
 name = "atomdance-render"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "atomdance-scene",
  "bytemuck",
@@ -250,7 +250,7 @@ dependencies = [
 
 [[package]]
 name = "atomdance-scene"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "glam",
  "matrixmultiply",
@@ -264,7 +264,7 @@ dependencies = [
 
 [[package]]
 name = "atomdance-schedule"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "atomdance-scene",
  "glam",
@@ -274,7 +274,7 @@ dependencies = [
 
 [[package]]
 name = "atomdance-viewer"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "atomdance-render",
  "atomdance-scene",
@@ -4232,7 +4232,7 @@ checksum = "e450f9b2ed1dff33c94c12589a87338689467b9c4f5d8a5710bd09a847d2c8a7"
 
 [[package]]
 name = "xtask"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "serde",
  "toml",

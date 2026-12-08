@@ -23,7 +23,7 @@ default-members = [
 resolver = "2"
 
 [workspace.package]
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 authors = ["Guido Masella <guido.masella@qperfect.io>"]
 license = "Apache-2.0"
@@ -34,11 +34,11 @@ keywords = ["quantum", "neutral-atoms", "visualization", "animation", "wgpu"]
 categories = ["visualization", "rendering", "science"]
 
 [workspace.dependencies]
-atomdance-scene = { path = "crates/atomdance-scene", version = "1.0.0" }
-atomdance-schedule = { path = "crates/atomdance-schedule", version = "1.0.0" }
-atomdance-render = { path = "crates/atomdance-render", version = "1.0.0", default-features = false }
-atomdance-viewer = { path = "crates/atomdance-viewer", version = "1.0.0" }
-atomdance-app = { path = "crates/atomdance-app", version = "1.0.0" }
+atomdance-scene = { path = "crates/atomdance-scene", version = "1.0.1" }
+atomdance-schedule = { path = "crates/atomdance-schedule", version = "1.0.1" }
+atomdance-render = { path = "crates/atomdance-render", version = "1.0.1", default-features = false }
+atomdance-viewer = { path = "crates/atomdance-viewer", version = "1.0.1" }
+atomdance-app = { path = "crates/atomdance-app", version = "1.0.1" }
 glam = { version = "0.34", features = ["bytemuck"] }
 bytemuck = { version = "1.18", features = ["derive"] }
 wgpu = "=30"
